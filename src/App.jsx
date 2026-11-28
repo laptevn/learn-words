@@ -14,6 +14,13 @@ function shuffle(items, previousWord) {
   return result
 }
 
+function wordCountLabel(count) {
+  const lastTwo = count % 100
+  const last = count % 10
+  const form = lastTwo >= 11 && lastTwo <= 14 ? 'слов' : last === 1 ? 'слово' : last >= 2 && last <= 4 ? 'слова' : 'слов'
+  return `${count} ${form}`
+}
+
 function DirectionModal({ group, onClose, onStart }) {
   useEffect(() => {
     const close = (event) => event.key === 'Escape' && onClose()
@@ -88,7 +95,7 @@ function Home({ onChoose }) {
         <div className="container">
           <div className="section-heading">
             <div><p className="eyebrow">Выбери приключение</p><h2>Что будем учить?</h2></div>
-            <p>В каждой теме — 20 карточек.<br />Листай и повторяй без ограничений!</p>
+            <p>В каждой теме — свой набор карточек.<br />Листай и повторяй без ограничений!</p>
           </div>
           <div className="group-grid">
             {groups.map((group, index) => (
@@ -96,7 +103,7 @@ function Home({ onChoose }) {
                 <span className="group-number">{String(index + 1).padStart(2, '0')}</span>
                 <span className="group-emoji" style={{ background: `${group.color}20` }}>{group.emoji}</span>
                 <span className="group-title">{group.title}</span>
-                <span className="group-meta">20 слов</span>
+                <span className="group-meta">{wordCountLabel(group.words.length)}</span>
                 <span className="group-arrow">→</span>
               </button>
             ))}

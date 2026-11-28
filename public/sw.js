@@ -1,4 +1,4 @@
-const CACHE = 'slovolet-v4'
+const CACHE = 'slovolet-v5'
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg']
 
 self.addEventListener('install', (event) => {
