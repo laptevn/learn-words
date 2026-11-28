@@ -4,6 +4,9 @@ const words = (list) => list.map((item) => {
 })
 
 export const groups = [
+  { id: 'november-2026', title: 'Ноябрь 2026', emoji: '🛒', color: '#e4774d', words: words([
+    'meat|мясо|🥩','potato|картофель|🥔','biscuits|печенье|🍪','milk|молоко|🥛','cake|торт|🍰','orange juice|апельсиновый сок|🧃','pasta|макароны|🍝','carrots|морковь|🥕','sausages|сосиски|🌭','rice|рис|🍚','popcorn|попкорн|🍿','chicken|курица|🍗','vegetables|овощи|🥦','ice cream|мороженое|🍦','chocolate|шоколад|🍫','water|вода|💧','lemonade|лимонад|🍋','pizza|пицца|🍕','eggs|яйца|🥚','sandwiches|бутерброды|🥪','burgers|бургеры|🍔',
+  ])},
   { id: 'family', title: 'Семья', emoji: '👨‍👩‍👧', color: '#ff7ca8', words: words([
     'mother|мама|👩','father|папа|👨','parents|родители|👨‍👩‍👧','sister|сестра|👧','brother|брат|👦','grandmother|бабушка|👵','grandfather|дедушка|👴','daughter|дочь|👧','son|сын|👦','aunt|тётя|👩','uncle|дядя|👨','cousin|двоюродный брат или сестра|🧒','baby|малыш|👶','child|ребёнок|🧒','children|дети|👧','family|семья|👨‍👩‍👧‍👦','friend|друг|🤝','girl|девочка|👧','boy|мальчик|👦','people|люди|👥',
   ])},
@@ -63,9 +66,6 @@ export const groups = [
   ])},
   { id: 'time', title: 'Время и календарь', emoji: '🗓️', color: '#6576c8', words: words([
     'time|время|⏰','day|день|☀️','week|неделя|🗓️','month|месяц|📅','year|год|🎆','today|сегодня|📍','tomorrow|завтра|➡️','yesterday|вчера|⬅️','morning|утро|🌅','afternoon|день|🌞','evening|вечер|🌇','night|ночь|🌙','Monday|понедельник|1️⃣','Tuesday|вторник|2️⃣','Wednesday|среда|3️⃣','Thursday|четверг|4️⃣','Friday|пятница|5️⃣','Saturday|суббота|6️⃣','Sunday|воскресенье|7️⃣','birthday|день рождения|🎂',
-  ])},
-  { id: 'november-2026', title: 'Ноябрь 2026', emoji: '🛒', color: '#e4774d', words: words([
-    'meat|мясо|🥩','potato|картофель|🥔','biscuits|печенье|🍪','milk|молоко|🥛','cake|торт|🍰','orange juice|апельсиновый сок|🧃','pasta|макароны|🍝','carrots|морковь|🥕','sausages|сосиски|🌭','rice|рис|🍚','popcorn|попкорн|🍿','chicken|курица|🍗','vegetables|овощи|🥦','ice cream|мороженое|🍦','chocolate|шоколад|🍫','water|вода|💧','lemonade|лимонад|🍋','pizza|пицца|🍕','eggs|яйца|🥚','sandwiches|бутерброды|🥪','burgers|бургеры|🍔',
   ])},
 ]
 
