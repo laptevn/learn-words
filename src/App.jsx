@@ -164,6 +164,14 @@ function chooseAdultFemaleVoice(voices) {
     || english[0]
 }
 
+function chooseAndroidVoice(voices) {
+  const english = voices.filter((voice) => voice.lang?.toLowerCase().startsWith('en'))
+  return english.find((voice) => voice.default)
+    || english.find((voice) => /female|woman/i.test(voice.name))
+    || english.find((voice) => voice.localService)
+    || english[0]
+}
+
 function Study({ group, direction, onExit }) {
   const [cards, setCards] = useState(() => shuffle(group.words))
   const [position, setPosition] = useState(0)
@@ -172,19 +180,26 @@ function Study({ group, direction, onExit }) {
   const [dragging, setDragging] = useState(false)
   const [animating, setAnimating] = useState(false)
   const [voice, setVoice] = useState(null)
+  const [speechError, setSpeechError] = useState('')
   const pointerStart = useRef(null)
   const ignoreClick = useRef(false)
+  const androidUtterance = useRef(null)
+  const androidSpeechRun = useRef(0)
+  const isAndroid = /Android/i.test(navigator.userAgent)
   const word = cards[position]
   const frontText = direction === 'en' ? word.en : word.ru
   const backText = direction === 'en' ? word.ru : word.en
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) return undefined
-    const updateVoice = () => setVoice(chooseAdultFemaleVoice(window.speechSynthesis.getVoices()))
+    const updateVoice = () => {
+      const voices = window.speechSynthesis.getVoices()
+      setVoice(isAndroid ? chooseAndroidVoice(voices) : chooseAdultFemaleVoice(voices))
+    }
     updateVoice()
     window.speechSynthesis.addEventListener('voiceschanged', updateVoice)
     return () => window.speechSynthesis.removeEventListener('voiceschanged', updateVoice)
-  }, [])
+  }, [isAndroid])
 
   const move = (step) => {
     setFlipped(false)
@@ -241,7 +256,78 @@ function Study({ group, direction, onExit }) {
 
   const speak = (event) => {
     event.stopPropagation()
-    if (!('speechSynthesis' in window)) return
+    if (!('speechSynthesis' in window)) {
+      if (isAndroid) setSpeechError('Браузер не поддерживает озвучивание.')
+      return
+    }
+
+    if (isAndroid) {
+      const synth = window.speechSynthesis
+      const runId = androidSpeechRun.current + 1
+      androidSpeechRun.current = runId
+      setSpeechError('')
+      synth.cancel()
+      synth.resume()
+
+      const speakAndroid = (useSelectedVoice, isRetry = false) => {
+        const utterance = new SpeechSynthesisUtterance(word.en)
+        let started = false
+        let fallbackTriggered = false
+        let startTimer
+
+        utterance.lang = useSelectedVoice && voice?.lang ? voice.lang : 'en-US'
+        if (useSelectedVoice && voice) utterance.voice = voice
+        utterance.rate = 0.82
+        utterance.pitch = 0.9
+        androidUtterance.current = utterance
+
+        const failOrRetry = (reason) => {
+          if (runId !== androidSpeechRun.current) return
+          if (fallbackTriggered) return
+          fallbackTriggered = true
+          window.clearTimeout(startTimer)
+
+          if (!isRetry) {
+            synth.cancel()
+            window.setTimeout(() => speakAndroid(false, true), 120)
+            return
+          }
+
+          const missingVoice = ['language-unavailable', 'voice-unavailable', 'synthesis-unavailable'].includes(reason)
+          setSpeechError(missingVoice
+            ? 'На устройстве не установлен английский голос.'
+            : 'Не удалось воспроизвести звук. Проверьте громкость и настройки синтеза речи.')
+          androidUtterance.current = null
+        }
+
+        utterance.onstart = () => {
+          if (runId !== androidSpeechRun.current) return
+          started = true
+          window.clearTimeout(startTimer)
+          setSpeechError('')
+        }
+        utterance.onend = () => {
+          if (runId !== androidSpeechRun.current) return
+          window.clearTimeout(startTimer)
+          androidUtterance.current = null
+        }
+        utterance.onerror = (speechEvent) => failOrRetry(speechEvent.error)
+
+        startTimer = window.setTimeout(() => {
+          if (!started) failOrRetry('start-timeout')
+        }, 2500)
+
+        window.setTimeout(() => {
+          if (runId !== androidSpeechRun.current) return
+          synth.resume()
+          synth.speak(utterance)
+        }, 80)
+      }
+
+      speakAndroid(Boolean(voice))
+      return
+    }
+
     window.speechSynthesis.cancel()
     const utterance = new SpeechSynthesisUtterance(word.en)
     utterance.lang = voice?.lang || 'en-US'
@@ -307,6 +393,7 @@ function Study({ group, direction, onExit }) {
               <strong className={`${direction === 'en' ? 'english-word' : ''} ${frontText.length > 11 ? 'long-word' : ''}`}>{frontText}</strong>
               {direction === 'en' && pronunciation}
               {direction === 'en' && <button type="button" className="sound-button" onClick={speak} aria-label="Прослушать произношение взрослым женским голосом">🔊 Прослушать</button>}
+              {direction === 'en' && speechError && <span className="speech-error" role="status">{speechError}</span>}
               <span className="flip-hint">↻ Нажми, чтобы перевернуть</span>
             </div>
             <div className="card-face card-back">
@@ -315,6 +402,7 @@ function Study({ group, direction, onExit }) {
               <strong className={`${direction !== 'en' ? 'english-word' : ''} ${backText.length > 11 ? 'long-word' : ''}`}>{backText}</strong>
               {direction !== 'en' && pronunciation}
               {direction !== 'en' && <button type="button" className="sound-button" onClick={speak} aria-label="Прослушать произношение взрослым женским голосом">🔊 Прослушать</button>}
+              {direction !== 'en' && speechError && <span className="speech-error" role="status">{speechError}</span>}
               <span className="flip-hint">↻ Нажми, чтобы перевернуть</span>
             </div>
           </div>

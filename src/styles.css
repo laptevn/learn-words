@@ -127,6 +127,7 @@ footer { min-height: 110px; padding: 30px max(24px, calc((100% - 1160px) / 2)); 
 .pronunciation-notes small { color: #a29aa5; font-size: 9px; font-weight: 900; letter-spacing: .9px; text-transform: uppercase; margin-bottom: 1px; }
 .pronunciation-notes .ipa { color: var(--group); font-family: system-ui, sans-serif; }
 .sound-button { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 15px; border: 0; border-radius: 100px; background: color-mix(in srgb, var(--group) 10%, white); color: var(--group); font-size: 14px; font-weight: 900; cursor: pointer; }
+.speech-error { max-width: 310px; margin-top: 8px; color: #b9475c; font-size: 12px; font-weight: 800; line-height: 1.25; text-align: center; }
 .flip-hint { color: #99929e; font-size: 12px; margin-top: 10px; }
 .next-button { margin-top: 20px; width: min(440px, calc(100vw - 40px)); border: 0; border-radius: 17px; padding: 14px 20px; display: flex; justify-content: center; gap: 15px; color: white; background: linear-gradient(135deg, var(--group), #9574f5); font-weight: 900; cursor: pointer; box-shadow: 0 10px 22px color-mix(in srgb, var(--group) 30%, transparent); transition: .2s; }
 .next-button:disabled { cursor: default; background: #ddd7e1; box-shadow: none; color: #a49ca7; }
