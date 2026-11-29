@@ -21,6 +21,45 @@ function wordCountLabel(count) {
   return `${count} ${form}`
 }
 
+function WordIllustration({ icon }) {
+  if (icon === 'icon:sausage') {
+    return (
+      <svg className="custom-word-icon" viewBox="0 0 120 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="sausage-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#f28a65" />
+            <stop offset="1" stopColor="#c84f3b" />
+          </linearGradient>
+        </defs>
+        <g transform="rotate(12 60 50)">
+          <rect x="12" y="30" width="96" height="40" rx="20" fill="url(#sausage-fill)" />
+          <path d="M25 39c18-6 49-5 70 5" fill="none" stroke="#ffb092" strokeWidth="5" strokeLinecap="round" opacity=".75" />
+          <path d="M48 42l-8 17M66 42l-8 17M84 43l-8 17" stroke="#9e3d32" strokeWidth="4" strokeLinecap="round" opacity=".65" />
+          <circle cx="21" cy="50" r="4" fill="#b84335" opacity=".7" />
+          <circle cx="99" cy="50" r="4" fill="#b84335" opacity=".7" />
+        </g>
+      </svg>
+    )
+  }
+
+  if (icon === 'icon:lemonade') {
+    return (
+      <svg className="custom-word-icon" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M76 12L63 48" stroke="#ef5f78" strokeWidth="7" strokeLinecap="round" />
+        <path d="M29 36h62l-8 70H37z" fill="#f7fbff" stroke="#b9d9e8" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M34 59h52l-5 43H39z" fill="#ffd84f" />
+        <path d="M39 66c12 5 28-5 43 0" fill="none" stroke="#fff1a3" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="87" cy="42" r="17" fill="#ffe45f" stroke="#f4b82f" strokeWidth="4" />
+        <path d="M87 27v30M72 42h30M76 31l22 22M98 31L76 53" stroke="#fff7b7" strokeWidth="2" />
+        <circle cx="51" cy="82" r="4" fill="#fff3a2" opacity=".9" />
+        <circle cx="70" cy="73" r="3" fill="#fff3a2" opacity=".9" />
+      </svg>
+    )
+  }
+
+  return icon
+}
+
 function DirectionModal({ group, onClose, onStart }) {
   useEffect(() => {
     const close = (event) => event.key === 'Escape' && onClose()
@@ -264,7 +303,7 @@ function Study({ group, direction, onExit }) {
           <div className="card-inner">
             <div className="card-face card-front">
               <span className="card-language">{direction === 'en' ? 'ENGLISH' : 'РУССКИЙ'}</span>
-              <span className="word-emoji">{word.emoji}</span>
+              <span className="word-emoji"><WordIllustration icon={word.emoji} /></span>
               <strong className={`${direction === 'en' ? 'english-word' : ''} ${frontText.length > 11 ? 'long-word' : ''}`}>{frontText}</strong>
               {direction === 'en' && pronunciation}
               {direction === 'en' && <button type="button" className="sound-button" onClick={speak} aria-label="Прослушать произношение взрослым женским голосом">🔊 Прослушать</button>}
@@ -272,7 +311,7 @@ function Study({ group, direction, onExit }) {
             </div>
             <div className="card-face card-back">
               <span className="card-language">{direction === 'en' ? 'РУССКИЙ' : 'ENGLISH'}</span>
-              <span className="word-emoji">{word.emoji}</span>
+              <span className="word-emoji"><WordIllustration icon={word.emoji} /></span>
               <strong className={`${direction !== 'en' ? 'english-word' : ''} ${backText.length > 11 ? 'long-word' : ''}`}>{backText}</strong>
               {direction !== 'en' && pronunciation}
               {direction !== 'en' && <button type="button" className="sound-button" onClick={speak} aria-label="Прослушать произношение взрослым женским голосом">🔊 Прослушать</button>}

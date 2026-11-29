@@ -118,6 +118,7 @@ footer { min-height: 110px; padding: 30px max(24px, calc((100% - 1160px) / 2)); 
 .card-back { transform: rotateY(180deg); background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--group) 8%, white)); }
 .card-language { color: var(--group); font-size: 11px; letter-spacing: 2.2px; font-weight: 900; }
 .word-emoji { display: grid; place-items: center; flex: 0 0 168px; font-size: clamp(84px, 16vh, 132px); filter: drop-shadow(0 12px 10px #5c486323); }
+.custom-word-icon { display: block; width: 120px; height: 120px; overflow: visible; }
 .card-face strong { font: 700 clamp(35px, 8vw, 48px)/1.12 'Comfortaa'; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
 .card-face strong.long-word { font-size: clamp(28px, 7vw, 38px); }
 .card-face strong.english-word { color: var(--group); }
